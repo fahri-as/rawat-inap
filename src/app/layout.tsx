@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import Navbar from '@/components/layout/Navbar';
+import Sidebar from '@/components/layout/Sidebar';
+import Topbar from '@/components/layout/Topbar';
 import PageTransition from '@/components/layout/PageTransition';
 
 export const metadata: Metadata = {
@@ -20,23 +21,33 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className="dark">
-      <body className="bg-[#0a0f1e] text-slate-100 antialiased">
-        <div className="bg-mesh min-h-screen flex flex-col">
-          <Navbar />
-          <main className="flex-1">
-            <PageTransition>
-              {children}
-            </PageTransition>
-          </main>
-          <footer className="border-t border-slate-800/60 py-4 mt-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className="text-xs text-slate-600 text-center">
-                SIMRS Rawat Inap &copy; {new Date().getFullYear()} — Dibuat dengan ❤ oleh{' '}
-                <span className="text-slate-500 font-medium">Fahri</span>
-              </p>
-            </div>
-          </footer>
+    <html lang="id">
+      <body className="bg-[#F7FAFC] text-slate-800 antialiased overflow-hidden">
+        <div className="flex h-screen w-full">
+          {/* Left Sidebar */}
+          <Sidebar />
+
+          {/* Main Content Area */}
+          <div className="flex-1 flex flex-col h-screen overflow-hidden bg-[#F7FAFC]">
+            {/* Topbar */}
+            <Topbar />
+
+            {/* Scrollable Page Content */}
+            <main className="flex-1 overflow-x-hidden overflow-y-auto bg-transparent relative z-0">
+              <PageTransition>
+                {children}
+              </PageTransition>
+              
+              <footer className="py-6 mt-auto">
+                <div className="max-w-7xl mx-auto px-8">
+                  <p className="text-xs text-slate-400 text-center">
+                    SIMRS Rawat Inap &copy; {new Date().getFullYear()} — Dibuat dengan ❤ oleh{' '}
+                    <span className="text-teal-600 font-medium">Fahri</span>
+                  </p>
+                </div>
+              </footer>
+            </main>
+          </div>
         </div>
       </body>
     </html>

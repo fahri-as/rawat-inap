@@ -14,25 +14,25 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-slate-700/60 text-slate-300 border-slate-600/40',
-  blue: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-  green: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  yellow: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  red: 'bg-red-500/15 text-red-300 border-red-500/30',
-  purple: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-  cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-  orange: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+  default: 'bg-slate-100 text-slate-600 border-slate-200',
+  blue: 'bg-blue-50 text-blue-600 border-blue-100',
+  green: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+  yellow: 'bg-amber-50 text-amber-600 border-amber-100',
+  red: 'bg-red-50 text-red-600 border-red-100',
+  purple: 'bg-purple-50 text-purple-600 border-purple-100',
+  cyan: 'bg-cyan-50 text-cyan-600 border-cyan-100',
+  orange: 'bg-orange-50 text-orange-600 border-orange-100',
 };
 
 const dotColors: Record<BadgeVariant, string> = {
   default: 'bg-slate-400',
-  blue: 'bg-blue-400',
-  green: 'bg-emerald-400',
-  yellow: 'bg-amber-400',
-  red: 'bg-red-400',
-  purple: 'bg-purple-400',
-  cyan: 'bg-cyan-400',
-  orange: 'bg-orange-400',
+  blue: 'bg-blue-500',
+  green: 'bg-emerald-500',
+  yellow: 'bg-amber-500',
+  red: 'bg-red-500',
+  purple: 'bg-purple-500',
+  cyan: 'bg-cyan-500',
+  orange: 'bg-orange-500',
 };
 
 export function Badge({ children, variant = 'default', size = 'sm', dot = false, className }: BadgeProps) {

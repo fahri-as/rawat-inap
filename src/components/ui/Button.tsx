@@ -18,21 +18,21 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 border border-blue-500/30',
+    'bg-[#00BCD4] hover:bg-[#26C6DA] text-white shadow-lg shadow-[#00BCD4]/20 border border-transparent',
   secondary:
-    'bg-slate-700/80 hover:bg-slate-600/80 text-slate-200 border border-slate-600/60 hover:border-slate-500/60',
+    'bg-white hover:bg-slate-50 text-[#00BCD4] border border-[#00BCD4] shadow-sm',
   ghost:
-    'bg-transparent hover:bg-slate-800/60 text-slate-300 hover:text-slate-100 border border-transparent hover:border-slate-700/60',
+    'bg-transparent hover:bg-slate-100 text-slate-600 border border-transparent',
   danger:
-    'bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-lg shadow-red-500/25 border border-red-500/30',
+    'bg-red-500 hover:bg-red-400 text-white shadow-md shadow-red-500/20 border border-transparent',
   success:
-    'bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white shadow-lg shadow-emerald-500/25 border border-emerald-500/30',
+    'bg-emerald-500 hover:bg-emerald-400 text-white shadow-md shadow-emerald-500/20 border border-transparent',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-3 py-2 text-xs rounded-lg',
-  md: 'px-5 py-2.5 text-sm rounded-xl',
-  lg: 'px-7 py-3.5 text-base rounded-xl',
+  sm: 'px-4 py-2 text-xs rounded-full',
+  md: 'px-6 py-2.5 text-sm rounded-full',
+  lg: 'px-8 py-3.5 text-base rounded-full',
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -57,8 +57,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || isLoading}
         className={cn(
           'inline-flex items-center justify-center gap-2 font-medium',
-          'transition-all duration-200 ease-out',
-          'focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2 focus:ring-offset-slate-900',
+          'transition-all duration-200 ease-out tracking-wide',
+          'focus:outline-none focus:ring-2 focus:ring-[#00BCD4]/50 focus:ring-offset-2 focus:ring-offset-white',
           'disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none',
           'active:scale-[0.98] hover:-translate-y-0.5',
           variantStyles[variant],

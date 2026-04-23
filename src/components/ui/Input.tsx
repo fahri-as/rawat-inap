@@ -18,10 +18,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={id}
-            className="text-sm font-medium text-slate-300 tracking-wide"
+            className="text-sm font-medium text-slate-700 tracking-wide"
           >
             {label}
-            {props.required && <span className="text-red-400 ml-1">*</span>}
+            {props.required && <span className="text-red-500 ml-1">*</span>}
           </label>
         )}
         <div className="relative">
@@ -34,15 +34,15 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={id}
             className={cn(
-              'w-full rounded-xl border bg-slate-800/60 backdrop-blur-sm px-4 py-3 text-sm text-slate-100',
-              'placeholder:text-slate-500 transition-all duration-200',
-              'focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500/60',
+              'w-full rounded-2xl border bg-white px-4 py-3 text-sm text-slate-800',
+              'placeholder:text-slate-400 transition-all duration-200',
+              'focus:outline-none focus:ring-2 focus:ring-[#00BCD4]/50 focus:border-[#00BCD4]',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
               error
-                ? 'border-red-500/60 focus:ring-red-500/40 focus:border-red-500/60'
-                : 'border-slate-700/60 hover:border-slate-600/80',
+                ? 'border-red-500 focus:ring-red-500/40 focus:border-red-500'
+                : 'border-slate-200 hover:border-slate-300',
               className
             )}
             {...props}
@@ -54,7 +54,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
         {error && (
-          <p className="text-xs text-red-400 flex items-center gap-1 animate-fade-in">
+          <p className="text-xs text-red-500 flex items-center gap-1 animate-fade-in">
             <span>⚠</span> {error}
           </p>
         )}

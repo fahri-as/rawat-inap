@@ -43,7 +43,7 @@ function SortButton({ field, label, icon, sortConfig, onSort }: SortButtonProps)
       onClick={() => onSort(field)}
       className={cn(
         'group flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase transition-all duration-200',
-        isActive ? 'text-blue-400' : 'text-slate-500 hover:text-slate-300'
+        isActive ? 'text-[#00BCD4]' : 'text-slate-500 hover:text-slate-700'
       )}
       aria-label={`Sort by ${label}`}
       id={`sort-by-${field}`}
@@ -53,12 +53,12 @@ function SortButton({ field, label, icon, sortConfig, onSort }: SortButtonProps)
       <span className="ml-0.5">
         {isActive ? (
           sortConfig.order === 'asc' ? (
-            <ArrowUp className="w-3.5 h-3.5 text-blue-400" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#00BCD4]" />
           ) : (
-            <ArrowDown className="w-3.5 h-3.5 text-blue-400" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#00BCD4]" />
           )
         ) : (
-          <ArrowUpDown className="w-3.5 h-3.5 opacity-0 group-hover:opacity-60 transition-opacity" />
+          <ArrowUpDown className="w-3.5 h-3.5 opacity-0 group-hover:opacity-40 transition-opacity" />
         )}
       </span>
     </button>
@@ -67,10 +67,10 @@ function SortButton({ field, label, icon, sortConfig, onSort }: SortButtonProps)
 
 function SkeletonRow() {
   return (
-    <tr className="border-b border-slate-700/40">
+    <tr className="border-b border-slate-100">
       {[...Array(7)].map((_, i) => (
         <td key={i} className="px-4 py-4">
-          <div className="h-4 bg-slate-700/60 rounded-lg animate-pulse" style={{ width: `${60 + Math.random() * 30}%` }} />
+          <div className="h-4 bg-slate-200 rounded-md animate-pulse" style={{ width: `${60 + Math.random() * 30}%` }} />
         </td>
       ))}
     </tr>
@@ -88,17 +88,17 @@ export default function PatientTable({
   if (isLoading) {
     return (
       <div className="w-full">
-        <div className="flex items-center justify-center py-6 gap-3 text-slate-400 mb-2">
+        <div className="flex items-center justify-center py-6 gap-3 text-slate-500 mb-2">
           <Spinner size="sm" />
           <span className="text-sm">Memuat data pasien...</span>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-slate-700/60">
+        <div className="overflow-x-auto rounded-[20px] border border-slate-100">
           <table className="w-full min-w-[800px]">
             <thead>
-              <tr className="border-b border-slate-700/60 bg-slate-800/60">
+              <tr className="border-b border-slate-100 bg-slate-50/80">
                 {['No', 'Nama Pasien', 'NIK', 'Diagnosa', 'Tgl Masuk', 'Dokter', 'Ruangan', 'Status'].map((h) => (
                   <th key={h} className="px-4 py-3 text-left">
-                    <div className="h-3 bg-slate-700/60 rounded animate-pulse w-16" />
+                    <div className="h-3 bg-slate-200 rounded animate-pulse w-16" />
                   </th>
                 ))}
               </tr>
@@ -123,10 +123,10 @@ export default function PatientTable({
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-700/60 shadow-inner">
+    <div className="overflow-x-auto rounded-[20px] border border-slate-100 bg-white">
       <table className="w-full min-w-[900px]" role="table" aria-label="Tabel daftar pasien aktif">
         <thead>
-          <tr className="border-b border-slate-700/60 bg-slate-800/80">
+          <tr className="border-b border-slate-100 bg-[#F7FAFC]">
             <th className="px-4 py-3 text-left w-12">
               <span className="text-xs font-semibold tracking-wider uppercase text-slate-500">No</span>
             </th>
@@ -191,10 +191,10 @@ export default function PatientTable({
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2, delay: index * 0.03 }}
                   className={cn(
-                    'border-b border-slate-700/30 group cursor-pointer transition-colors duration-150',
+                    'border-b border-slate-100 group cursor-pointer transition-colors duration-150',
                     isExpanded
-                      ? 'bg-blue-600/8'
-                      : 'hover:bg-slate-700/30'
+                      ? 'bg-blue-50/50'
+                      : 'hover:bg-[#f0fdfa]'
                   )}
                   onClick={() => setExpandedRow(isExpanded ? null : patient.id)}
                   role="row"
@@ -203,13 +203,13 @@ export default function PatientTable({
                   <td className="px-4 py-3.5 text-sm text-slate-500 tabular-nums">{index + 1}</td>
                   <td className="px-4 py-3.5">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600/30 to-cyan-600/30 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
-                        <span className="text-xs font-bold text-blue-300">
+                      <div className="w-8 h-8 rounded-full bg-[#E0F7FA] border border-[#B2EBF2] flex items-center justify-center flex-shrink-0">
+                        <span className="text-xs font-bold text-[#00BCD4]">
                           {patient.name.charAt(0)}
                         </span>
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-slate-100 group-hover:text-blue-300 transition-colors">
+                        <div className="text-sm font-semibold text-slate-800 group-hover:text-[#00BCD4] transition-colors">
                           {patient.name}
                         </div>
                         <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
@@ -220,20 +220,20 @@ export default function PatientTable({
                     </div>
                   </td>
                   <td className="px-4 py-3.5">
-                    <code className="text-xs font-mono text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-lg">
+                    <code className="text-xs font-mono text-slate-500 bg-slate-50 border border-slate-100 px-2 py-0.5 rounded-md">
                       {patient.nik}
                     </code>
                   </td>
                   <td className="px-4 py-3.5">
-                    <div className="text-sm text-slate-300 max-w-[200px] truncate" title={patient.diagnosis}>
+                    <div className="text-sm text-slate-600 max-w-[200px] truncate" title={patient.diagnosis}>
                       {patient.diagnosis}
                     </div>
                   </td>
                   <td className="px-4 py-3.5">
-                    <div className="text-sm text-slate-300">{formatDateShort(patient.admissionDate)}</div>
+                    <div className="text-sm text-slate-600">{formatDateShort(patient.admissionDate)}</div>
                   </td>
                   <td className="px-4 py-3.5">
-                    <div className="text-sm text-slate-300 max-w-[160px] truncate" title={patient.doctor.name}>
+                    <div className="text-sm text-slate-800 max-w-[160px] truncate" title={patient.doctor.name}>
                       {patient.doctor.name}
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">{patient.doctor.specialization}</div>

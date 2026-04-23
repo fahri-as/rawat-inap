@@ -52,9 +52,9 @@ export default function Pagination({
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
       <p className="text-sm text-slate-500 order-2 sm:order-1">
         Menampilkan{' '}
-        <span className="text-slate-300 font-medium">{startItem}–{endItem}</span>{' '}
+        <span className="text-slate-800 font-medium">{startItem}–{endItem}</span>{' '}
         dari{' '}
-        <span className="text-slate-300 font-medium">{totalItems}</span>{' '}
+        <span className="text-slate-800 font-medium">{totalItems}</span>{' '}
         pasien
       </p>
 
@@ -87,8 +87,8 @@ export default function Pagination({
                 className={cn(
                   'w-8 h-8 rounded-lg text-sm font-medium transition-all duration-200',
                   page === currentPage
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/80'
+                    ? 'bg-[#00BCD4] text-white shadow-md shadow-[#00BCD4]/30'
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                 )}
                 aria-label={`Halaman ${page}`}
                 aria-current={page === currentPage ? 'page' : undefined}

@@ -13,10 +13,10 @@ export function Card({ children, className, hover = false, glow = false }: CardP
   return (
     <div
       className={cn(
-        'rounded-2xl border border-slate-700/60 bg-slate-800/50 backdrop-blur-sm',
-        'shadow-xl shadow-black/20',
-        hover && 'transition-all duration-300 hover:border-slate-600/80 hover:shadow-black/40 hover:-translate-y-0.5',
-        glow && 'hover:shadow-blue-500/5',
+        'rounded-[20px] border border-slate-100 bg-white',
+        'shadow-[0_4px_20px_rgba(0,188,212,0.06)]',
+        hover && 'transition-all duration-300 hover:border-slate-200 hover:shadow-[0_8px_30px_rgba(0,188,212,0.12)] hover:-translate-y-0.5',
+        glow && 'hover:shadow-[0_0_20px_rgba(0,188,212,0.15)]',
         className
       )}
     >
@@ -32,7 +32,7 @@ interface CardHeaderProps {
 
 export function CardHeader({ children, className }: CardHeaderProps) {
   return (
-    <div className={cn('px-6 py-5 border-b border-slate-700/60', className)}>
+    <div className={cn('px-6 py-5 border-b border-slate-100', className)}>
       {children}
     </div>
   );
@@ -48,7 +48,7 @@ export function CardBody({ children, className }: CardHeaderProps) {
 
 export function CardFooter({ children, className }: CardHeaderProps) {
   return (
-    <div className={cn('px-6 py-4 border-t border-slate-700/60', className)}>
+    <div className={cn('px-6 py-4 border-t border-slate-100', className)}>
       {children}
     </div>
   );

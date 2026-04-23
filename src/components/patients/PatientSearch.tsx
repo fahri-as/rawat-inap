@@ -31,7 +31,7 @@ export default function PatientSearch({
             value ? (
               <button
                 onClick={() => onChange('')}
-                className="text-slate-400 hover:text-slate-200 transition-colors"
+                className="text-slate-400 hover:text-slate-600 transition-colors"
                 aria-label="Hapus pencarian"
               >
                 <X className="w-4 h-4" />
@@ -44,9 +44,9 @@ export default function PatientSearch({
       {value && resultCount !== undefined && (
         <p className="text-xs text-slate-500 pl-1">
           Ditemukan{' '}
-          <span className="text-blue-400 font-medium">{resultCount}</span> hasil
+          <span className="text-[#00BCD4] font-semibold">{resultCount}</span> hasil
           untuk{' '}
-          <span className="text-slate-300 italic">&quot;{value}&quot;</span>
+          <span className="text-slate-800 italic font-medium">&quot;{value}&quot;</span>
         </p>
       )}
     </div>

@@ -34,28 +34,32 @@ interface StatCardProps {
 
 const colorMap = {
   blue: {
-    bg: 'bg-blue-600/15 border-blue-500/25',
-    icon: 'bg-blue-600/20 border-blue-500/30 text-blue-400',
-    value: 'text-blue-300',
-    glow: 'shadow-blue-500/10',
+    bg: 'bg-gradient-to-br from-[#29B6C5] to-[#4DD0E1] border-transparent text-white',
+    icon: 'bg-white/20 text-white border-transparent',
+    value: 'text-white',
+    glow: 'shadow-[0_8px_20px_rgba(41,182,197,0.3)]',
+    textMuted: 'text-white/80',
   },
   emerald: {
-    bg: 'bg-emerald-600/15 border-emerald-500/25',
-    icon: 'bg-emerald-600/20 border-emerald-500/30 text-emerald-400',
-    value: 'text-emerald-300',
-    glow: 'shadow-emerald-500/10',
+    bg: 'bg-white border-slate-100',
+    icon: 'bg-emerald-50 text-emerald-500 border-emerald-100',
+    value: 'text-slate-800',
+    glow: 'shadow-[0_4px_20px_rgba(0,0,0,0.03)]',
+    textMuted: 'text-slate-500',
   },
   amber: {
-    bg: 'bg-amber-600/15 border-amber-500/25',
-    icon: 'bg-amber-600/20 border-amber-500/30 text-amber-400',
-    value: 'text-amber-300',
-    glow: 'shadow-amber-500/10',
+    bg: 'bg-white border-slate-100',
+    icon: 'bg-amber-50 text-amber-500 border-amber-100',
+    value: 'text-slate-800',
+    glow: 'shadow-[0_4px_20px_rgba(0,0,0,0.03)]',
+    textMuted: 'text-slate-500',
   },
   red: {
-    bg: 'bg-red-600/15 border-red-500/25',
-    icon: 'bg-red-600/20 border-red-500/30 text-red-400',
-    value: 'text-red-300',
-    glow: 'shadow-red-500/10',
+    bg: 'bg-white border-slate-100',
+    icon: 'bg-red-50 text-red-500 border-red-100',
+    value: 'text-slate-800',
+    glow: 'shadow-[0_4px_20px_rgba(0,0,0,0.03)]',
+    textMuted: 'text-slate-500',
   },
 };
 
@@ -67,16 +71,16 @@ function StatCard({ label, value, icon, color, description, index }: StatCardPro
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08, duration: 0.4 }}
     >
-      <div className={`rounded-2xl border p-5 shadow-xl ${c.bg} shadow-${color}-500/10 hover:-translate-y-0.5 transition-all duration-300`}>
+      <div className={`rounded-[20px] border p-6 ${c.bg} ${c.glow} hover:-translate-y-0.5 transition-all duration-300`}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-slate-400 tracking-wider uppercase mb-1">{label}</p>
+            <p className={`text-xs font-semibold tracking-wider uppercase mb-1 ${c.textMuted || 'text-slate-500'}`}>{label}</p>
             <p className={`text-3xl font-bold tracking-tight ${c.value}`}>{value}</p>
             {description && (
-              <p className="text-xs text-slate-500 mt-1.5">{description}</p>
+              <p className={`text-xs mt-1.5 ${c.textMuted || 'text-slate-400'}`}>{description}</p>
             )}
           </div>
-          <div className={`w-11 h-11 rounded-xl border flex items-center justify-center flex-shrink-0 ${c.icon}`}>
+          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${c.icon}`}>
             {icon}
           </div>
         </div>
@@ -157,16 +161,16 @@ export default function PatientsPage() {
       >
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <div className="w-1 h-6 rounded-full bg-gradient-to-b from-blue-400 to-cyan-400" />
-            <span className="text-xs font-semibold tracking-widest uppercase text-blue-400">
+            <div className="w-1.5 h-6 rounded-full bg-[#00BCD4]" />
+            <span className="text-xs font-bold tracking-widest uppercase text-[#00BCD4]">
               Rawat Inap
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-100">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-800">
             Daftar Pasien Aktif
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Total <span className="text-slate-300 font-medium">{patients.length}</span> pasien
+            Total <span className="text-slate-700 font-medium">{patients.length}</span> pasien
             terdaftar dalam sistem
           </p>
         </div>
