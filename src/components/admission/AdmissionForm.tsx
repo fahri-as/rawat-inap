@@ -52,14 +52,14 @@ function SuccessNotif({ patientName, onClose }: SuccessNotifProps) {
       exit={{ opacity: 0, scale: 0.9, y: -20 }}
       className="fixed top-6 right-6 z-50 max-w-sm w-full"
     >
-      <div className="bg-emerald-600/20 backdrop-blur-xl border border-emerald-500/40 rounded-2xl p-4 shadow-2xl shadow-emerald-500/10">
+      <div className="bg-[#F0FDFA] backdrop-blur-xl border border-emerald-100 rounded-[20px] p-4 shadow-[0_8px_30px_rgba(16,185,129,0.12)]">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-emerald-200">Pasien berhasil didaftarkan!</p>
-            <p className="text-xs text-emerald-400/80 mt-0.5 truncate">{patientName} telah masuk rawat inap</p>
+            <p className="text-sm font-semibold text-emerald-800">Pasien berhasil didaftarkan!</p>
+            <p className="text-xs text-emerald-600/80 mt-0.5 truncate">{patientName} telah masuk rawat inap</p>
           </div>
-          <button onClick={onClose} className="text-emerald-500 hover:text-emerald-300 transition-colors">
+          <button onClick={onClose} className="text-emerald-500 hover:text-emerald-700 transition-colors">
             ×
           </button>
         </div>
@@ -160,14 +160,14 @@ export default function AdmissionForm() {
                 <div
                   className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                     step >= s.number
-                      ? 'bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30'
-                      : 'bg-slate-800 border border-slate-700/60 text-slate-500'
+                      ? 'bg-[#00BCD4] text-white shadow-md shadow-[#00BCD4]/30'
+                      : 'bg-white border border-slate-200 text-slate-400'
                   }`}
                 >
                   {step > s.number ? <CheckCircle2 className="w-5 h-5" /> : s.number}
                 </div>
                 <div className="hidden sm:block">
-                  <div className={`text-sm font-semibold ${step >= s.number ? 'text-slate-200' : 'text-slate-500'}`}>
+                  <div className={`text-sm font-semibold ${step >= s.number ? 'text-slate-800' : 'text-slate-400'}`}>
                     {s.label}
                   </div>
                   <div className="text-xs text-slate-500">{s.description}</div>
@@ -175,7 +175,7 @@ export default function AdmissionForm() {
               </div>
               {idx < stepConfig.length - 1 && (
                 <div className="flex-1 mx-4">
-                  <div className={`h-0.5 rounded-full transition-all duration-500 ${step > s.number ? 'bg-blue-500' : 'bg-slate-700/60'}`} />
+                  <div className={`h-0.5 rounded-full transition-all duration-500 ${step > s.number ? 'bg-[#00BCD4]' : 'bg-slate-200'}`} />
                 </div>
               )}
             </div>
@@ -195,11 +195,11 @@ export default function AdmissionForm() {
                 <Card>
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center">
-                        <User className="w-5 h-5 text-blue-400" />
+                      <div className="w-10 h-10 rounded-[14px] bg-[#E0F7FA] border border-[#B2EBF2] flex items-center justify-center">
+                        <User className="w-5 h-5 text-[#00BCD4]" />
                       </div>
                       <div>
-                        <h2 className="text-base font-bold text-slate-100">Data Identitas Pasien</h2>
+                        <h2 className="text-base font-bold text-slate-800">Data Identitas Pasien</h2>
                         <p className="text-xs text-slate-500 mt-0.5">Lengkapi informasi dasar pasien</p>
                       </div>
                     </div>
@@ -231,8 +231,8 @@ export default function AdmissionForm() {
                     />
 
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="patient-diagnosis" className="text-sm font-medium text-slate-300 tracking-wide">
-                        Diagnosa Masuk <span className="text-red-400 ml-1">*</span>
+                      <label htmlFor="patient-diagnosis" className="text-sm font-medium text-slate-700 tracking-wide">
+                        Diagnosa Masuk <span className="text-red-500 ml-1">*</span>
                       </label>
                       <div className="relative">
                         <Stethoscope className="absolute left-3 top-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -240,10 +240,10 @@ export default function AdmissionForm() {
                           id="patient-diagnosis"
                           rows={3}
                           placeholder="Masukkan diagnosa awal pasien..."
-                          className={`w-full pl-10 pr-4 py-3 text-sm text-slate-100 rounded-xl border bg-slate-800/60 backdrop-blur-sm placeholder:text-slate-500 transition-all duration-200 focus:outline-none focus:ring-2 resize-none ${
+                          className={`w-full pl-10 pr-4 py-3 text-sm text-slate-800 rounded-2xl border bg-white placeholder:text-slate-400 transition-all duration-200 focus:outline-none focus:ring-2 resize-none ${
                             errors.diagnosis
-                              ? 'border-red-500/60 focus:ring-red-500/40'
-                              : 'border-slate-700/60 hover:border-slate-600/80 focus:ring-blue-500/60 focus:border-blue-500/60'
+                              ? 'border-red-500 focus:ring-red-500/40'
+                              : 'border-slate-200 hover:border-slate-300 focus:ring-[#00BCD4]/50 focus:border-[#00BCD4]'
                           }`}
                           {...register('diagnosis')}
                         />
@@ -281,13 +281,13 @@ export default function AdmissionForm() {
                 <Card>
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center">
-                        <BedDouble className="w-5 h-5 text-emerald-400" />
+                      <div className="w-10 h-10 rounded-[14px] bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+                        <BedDouble className="w-5 h-5 text-emerald-500" />
                       </div>
                       <div>
-                        <h2 className="text-base font-bold text-slate-100">Detail Rawat Inap</h2>
+                        <h2 className="text-base font-bold text-slate-800">Detail Rawat Inap</h2>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          {watchedName && <span className="text-blue-400">{watchedName}</span>} — Penempatan & dokter
+                          {watchedName && <span className="text-[#00BCD4]">{watchedName}</span>} — Penempatan & dokter
                         </p>
                       </div>
                     </div>
@@ -325,11 +325,11 @@ export default function AdmissionForm() {
                     />
 
                     {/* Room info */}
-                    <div className="rounded-xl bg-blue-500/5 border border-blue-500/20 p-4">
+                    <div className="rounded-xl bg-blue-50 border border-blue-100 p-4">
                       <div className="flex items-start gap-2">
-                        <AlertCircle className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                        <div className="text-xs text-slate-400 leading-relaxed">
-                          <span className="text-blue-300 font-medium">Informasi:</span> Nomor kamar akan ditetapkan
+                        <AlertCircle className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
+                        <div className="text-xs text-slate-600 leading-relaxed">
+                          <span className="text-blue-700 font-medium">Informasi:</span> Nomor kamar akan ditetapkan
                           secara otomatis oleh sistem berdasarkan ketersediaan ruangan yang dipilih.
                         </div>
                       </div>

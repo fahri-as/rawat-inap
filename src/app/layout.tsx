@@ -22,14 +22,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body className="bg-[#F7FAFC] text-slate-800 antialiased overflow-hidden">
-        <div className="flex h-screen w-full">
+      <body className="bg-[#29B6C5] text-slate-800 antialiased overflow-hidden">
+        <div className="flex h-screen w-full bg-gradient-to-br from-[#29B6C5] to-[#4DD0E1] p-4 box-border">
           {/* Left Sidebar */}
           <Sidebar />
 
           {/* Main Content Area */}
-          <div className="flex-1 flex flex-col h-screen overflow-hidden bg-[#F7FAFC]">
-            {/* Topbar */}
+          <div className="flex-1 flex flex-col bg-[#F8FFFE] rounded-[24px] ml-3 overflow-hidden shadow-sm">
             <Topbar />
 
             {/* Scrollable Page Content */}

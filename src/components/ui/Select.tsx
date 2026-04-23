@@ -25,10 +25,10 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={id}
-            className="text-sm font-medium text-slate-300 tracking-wide"
+            className="text-sm font-medium text-slate-700 tracking-wide"
           >
             {label}
-            {props.required && <span className="text-red-400 ml-1">*</span>}
+            {props.required && <span className="text-red-500 ml-1">*</span>}
           </label>
         )}
         <div className="relative">
@@ -36,24 +36,24 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={id}
             className={cn(
-              'w-full appearance-none rounded-xl border bg-slate-800/60 backdrop-blur-sm px-4 py-3 text-sm text-slate-100',
+              'w-full appearance-none rounded-2xl border bg-white px-4 py-3 text-sm text-slate-800',
               'transition-all duration-200 cursor-pointer',
-              'focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500/60',
+              'focus:outline-none focus:ring-2 focus:ring-[#00BCD4]/50 focus:border-[#00BCD4]',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               error
-                ? 'border-red-500/60 focus:ring-red-500/40'
-                : 'border-slate-700/60 hover:border-slate-600/80',
+                ? 'border-red-500 focus:ring-red-500/40'
+                : 'border-slate-200 hover:border-slate-300',
               className
             )}
             {...props}
           >
             {placeholder && (
-              <option value="" className="bg-slate-800 text-slate-400">
+              <option value="" className="bg-white text-slate-400">
                 {placeholder}
               </option>
             )}
             {options.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-slate-800 text-slate-100">
+              <option key={opt.value} value={opt.value} className="bg-white text-slate-800">
                 {opt.label}
               </option>
             ))}
@@ -61,7 +61,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
         </div>
         {error && (
-          <p className="text-xs text-red-400 flex items-center gap-1">
+          <p className="text-xs text-red-500 flex items-center gap-1">
             <span>⚠</span> {error}
           </p>
         )}
