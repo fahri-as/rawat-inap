@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { Patient, SortConfig, SortField } from '@/types/patient';
 import { Badge, getRoomBadgeVariant, getStatusBadgeVariant } from '@/components/ui/Badge';
-import { formatDateShort, calculateHospitalDays, maskNIK } from '@/lib/utils';
+import { formatDateShort, calculateHospitalDays } from '@/lib/utils';
 import EmptyState from '@/components/ui/EmptyState';
 import Spinner from '@/components/ui/Spinner';
 import { cn } from '@/lib/utils';
@@ -221,7 +221,7 @@ export default function PatientTable({
                   </td>
                   <td className="px-4 py-3.5">
                     <code className="text-xs font-mono text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-lg">
-                      {maskNIK(patient.nik)}
+                      {patient.nik}
                     </code>
                   </td>
                   <td className="px-4 py-3.5">

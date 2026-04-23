@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   Users,
@@ -14,6 +14,7 @@ import {
 import { motion } from 'framer-motion';
 import { usePatientStore } from '@/store/usePatientStore';
 import { useDebounce } from '@/hooks/useDebounce';
+
 import PatientTable from '@/components/patients/PatientTable';
 import PatientSearch from '@/components/patients/PatientSearch';
 import Pagination from '@/components/patients/Pagination';
@@ -89,7 +90,6 @@ export default function PatientsPage() {
     filteredPatients,
     isLoading,
     error,
-    searchQuery,
     sortConfig,
     currentPage,
     pageSize,
@@ -100,7 +100,9 @@ export default function PatientsPage() {
     setCurrentPage,
   } = usePatientStore();
 
-  const debouncedSearch = useDebounce(searchQuery, 300);
+  // State lokal untuk input — terpisah dari store agar debounce bekerja dengan benar
+  const [inputValue, setInputValue] = useState('');
+  const debouncedSearch = useDebounce(inputValue, 300);
 
   useEffect(() => {
     if (patients.length === 0) {
@@ -108,12 +110,11 @@ export default function PatientsPage() {
     }
   }, [loadPatients, patients.length]);
 
-  // Apply debounced search
+  // Kirim ke store hanya setelah debounce selesai
   useEffect(() => {
-    if (debouncedSearch !== searchQuery) {
-      setSearchQuery(debouncedSearch);
-    }
-  }, [debouncedSearch, setSearchQuery, searchQuery]);
+    setSearchQuery(debouncedSearch);
+    setCurrentPage(1);
+  }, [debouncedSearch, setSearchQuery, setCurrentPage]);
 
   const paginatedPatients = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
@@ -254,11 +255,8 @@ export default function PatientsPage() {
           <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
             <div className="w-full sm:max-w-sm">
               <PatientSearch
-                value={searchQuery}
-                onChange={(q) => {
-                  setSearchQuery(q);
-                  setCurrentPage(1);
-                }}
+                value={inputValue}
+                onChange={(q) => setInputValue(q)}
                 resultCount={filteredPatients.length}
               />
             </div>
