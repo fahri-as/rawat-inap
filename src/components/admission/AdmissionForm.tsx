@@ -50,7 +50,7 @@ function SuccessNotif({ patientName, onClose }: SuccessNotifProps) {
       initial={{ opacity: 0, scale: 0.9, y: -20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, y: -20 }}
-      className="fixed top-6 right-6 z-50 max-w-sm w-full"
+      className="fixed top-10 right-[170px] z-50 max-w-sm w-full"
     >
       <div className="bg-[#F0FDFA] backdrop-blur-xl border border-emerald-100 rounded-[20px] p-4 shadow-[0_8px_30px_rgba(16,185,129,0.12)]">
         <div className="flex items-start gap-3">
