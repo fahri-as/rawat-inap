@@ -50,7 +50,7 @@ function SuccessNotif({ patientName, onClose }: SuccessNotifProps) {
       initial={{ opacity: 0, scale: 0.9, y: -20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, y: -20 }}
-      className="fixed top-10 right-[170px] z-50 max-w-sm w-full"
+      className="fixed top-16 sm:top-10 left-4 right-4 sm:left-auto sm:right-[170px] z-50 sm:max-w-sm w-auto sm:w-full"
     >
       <div className="bg-[#F0FDFA] backdrop-blur-xl border border-emerald-100 rounded-[20px] p-4 shadow-[0_8px_30px_rgba(16,185,129,0.12)]">
         <div className="flex items-start gap-3">
@@ -166,7 +166,7 @@ export default function AdmissionForm() {
                 >
                   {step > s.number ? <CheckCircle2 className="w-5 h-5" /> : s.number}
                 </div>
-                <div className="hidden sm:block">
+                <div className="hidden md:block">
                   <div className={`text-sm font-semibold ${step >= s.number ? 'text-slate-800' : 'text-slate-400'}`}>
                     {s.label}
                   </div>

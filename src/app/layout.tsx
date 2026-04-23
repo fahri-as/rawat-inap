@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Sidebar from '@/components/layout/Sidebar';
 import Topbar from '@/components/layout/Topbar';
+import MobileNav from '@/components/layout/MobileNav';
 import PageTransition from '@/components/layout/PageTransition';
 
 export const metadata: Metadata = {
@@ -23,16 +24,16 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="bg-[#29B6C5] text-slate-800 antialiased overflow-hidden">
-        <div className="flex h-screen w-full bg-gradient-to-br from-[#29B6C5] to-[#4DD0E1] p-4 box-border">
+        <div className="flex h-screen w-full bg-gradient-to-br from-[#29B6C5] to-[#4DD0E1] p-2 md:p-4 box-border relative">
           {/* Left Sidebar */}
           <Sidebar />
 
           {/* Main Content Area */}
-          <div className="flex-1 flex flex-col bg-[#F8FFFE] rounded-[24px] ml-3 overflow-hidden shadow-sm relative">
+          <div className="flex-1 flex flex-col bg-[#F8FFFE] rounded-[20px] md:rounded-[24px] ml-0 md:ml-3 overflow-hidden shadow-sm relative">
             <Topbar />
 
             {/* Scrollable Page Content */}
-            <main className="flex-1 overflow-x-hidden overflow-y-auto bg-transparent relative z-0">
+            <main className="flex-1 overflow-x-hidden overflow-y-auto bg-transparent relative z-0 pb-24 md:pb-0">
               <PageTransition>
                 {children}
               </PageTransition>
@@ -47,6 +48,8 @@ export default function RootLayout({
               </footer>
             </main>
           </div>
+
+          <MobileNav />
         </div>
       </body>
     </html>

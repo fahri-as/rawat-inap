@@ -14,7 +14,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-[220px] min-w-[220px] flex-shrink-0 flex flex-col h-full bg-gradient-to-b from-[#26C6DA] to-[#00ACC1] text-white rounded-[24px] shadow-[0_8px_32px_rgba(0,150,180,0.3)] z-20 relative transition-all duration-300">
+    <aside className="hidden md:flex w-[220px] min-w-[220px] flex-shrink-0 flex-col h-full bg-gradient-to-b from-[#26C6DA] to-[#00ACC1] text-white rounded-[24px] shadow-[0_8px_32px_rgba(0,150,180,0.3)] z-20 relative transition-all duration-300">
       {/* Logo Area */}
       <div className="h-24 flex items-center px-6 pt-4">
         <Link href="/" className="flex items-center gap-3">
