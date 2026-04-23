@@ -28,7 +28,7 @@ export default function RootLayout({
           <Sidebar />
 
           {/* Main Content Area */}
-          <div className="flex-1 flex flex-col bg-[#F8FFFE] rounded-[24px] ml-3 overflow-hidden shadow-sm">
+          <div className="flex-1 flex flex-col bg-[#F8FFFE] rounded-[24px] ml-3 overflow-hidden shadow-sm relative">
             <Topbar />
 
             {/* Scrollable Page Content */}
